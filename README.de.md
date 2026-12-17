@@ -27,6 +27,7 @@ Wunsch mit Präsenzmelder.
 - [Blueprints](#blueprints)
   - [Hinweis bei Ereignis](#hinweis-bei-ereignis)
   - [Ansage bei Ereignis](#ansage-bei-ereignis)
+  - [Standby-Seite per Sprachbefehl (lokal)](#standby-seite-per-sprachbefehl-lokal)
   - [Wetter auf Nachfrage (lokal)](#wetter-auf-nachfrage-lokal)
   - [Musik abspielen (lokal)](#musik-abspielen-lokal)
   - [Freie Wetterfragen (nicht lokal)](#freie-wetterfragen-nicht-lokal)
@@ -380,6 +381,19 @@ Umgekehrt melden sich Tipp und Doppeltipp auf den Bildschirm als Event
 (`single_press`/`double_press`) bei Home Assistant, auswertbar in einer
 eigenen Automation — siehe Entity **Display Touch** unter
 [Bedienung](#bedienung).
+
+### Standby-Seite per Sprachbefehl (lokal)
+
+Schaltet Lumis **Standby Page** per Sprache auf Clock, Dial oder Face.
+Blueprint importieren, Lumis **Standby Page**-Entity auswählen und für
+jede Seite einen oder mehrere eigene Satzauslöser festlegen. Die gewählte
+Automation für Assist freigeben, damit der Sprachassistent ihre Sätze erkennt.
+Die gewählte Seite erscheint, sobald Lumi das nächste Mal in den Standby
+zurückkehrt.
+
+🇩🇪 [![Blueprint importieren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fvivaeltopo%2Fhome-assistant-voice-display%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flumi%2Fstandby_seite_auf_sprachbefehl.yaml)
+
+🇬🇧 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fvivaeltopo%2Fhome-assistant-voice-display%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flumi%2Fen%2Fchoose_standby_page_by_voice.yaml)
 
 ### Wetter auf Nachfrage (lokal)
 

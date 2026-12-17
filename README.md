@@ -29,6 +29,7 @@ sensor.
 - [Blueprints](#blueprints)
   - [Hint on Event](#hint-on-event)
   - [Announcement on Event](#announcement-on-event)
+  - [Choose Standby Page by Voice (local)](#choose-standby-page-by-voice-local)
   - [Weather on Request (local)](#weather-on-request-local)
   - [Play Music (local)](#play-music-local)
   - [Free-Form Weather Questions (not local)](#free-form-weather-questions-not-local)
@@ -387,6 +388,19 @@ Conversely, a single tap and a double tap on the screen report themselves
 as an event (`single_press`/`double_press`) to Home Assistant, usable in
 your own automation — see the **Display Touch** entity under
 [Usage](#usage).
+
+### Choose Standby Page by Voice (local)
+
+Switch Lumi's **Standby Page** to Clock, Dial, or Face by speaking a
+sentence you define for that page. Import the blueprint, select the
+device's **Standby Page** entity, and customize one or more trigger
+sentences for each page. Expose the created automation to Assist so the voice
+assistant can recognize its sentences. The selected page is shown when Lumi
+next returns to standby.
+
+🇩🇪 [![Blueprint importieren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fvivaeltopo%2Fhome-assistant-voice-display%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flumi%2Fstandby_seite_auf_sprachbefehl.yaml)
+
+🇬🇧 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fvivaeltopo%2Fhome-assistant-voice-display%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flumi%2Fen%2Fchoose_standby_page_by_voice.yaml)
 
 ### Weather on Request (local)
 

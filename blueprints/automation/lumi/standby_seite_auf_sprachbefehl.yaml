@@ -1,0 +1,84 @@
+blueprint:
+  name: "🇩🇪 Lumi: Standby-Seite per Sprachbefehl"
+  description: >-
+    Schaltet Lumis Standby-Seite per Sprache auf Clock, Dial oder Face.
+    Wähle Lumis „Standby Page“-Entity und lege für jede Seite eigene
+    Satzauslöser fest. Gib die erstellte Automation für Assist frei, damit der
+    Sprachassistent die Sätze erkennt. Die gewählte Seite wird angezeigt,
+    sobald Lumi wieder im Standby ist.
+  domain: automation
+  source_url: https://github.com/vivaeltopo/home-assistant-voice-display/blob/main/blueprints/automation/lumi/standby_seite_auf_sprachbefehl.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    standby_page:
+      name: Standby-Page-Entity
+      description: Lumis „Standby Page“-Select-Entity.
+      selector:
+        entity:
+          domain: select
+    clock_sentences:
+      name: Satzauslöser für Clock
+      description: Sätze, mit denen die Uhr ausgewählt wird.
+      default:
+        - "zeige die Uhr"
+        - "schalte auf die Uhr"
+      selector:
+        text:
+          multiple: true
+    dial_sentences:
+      name: Satzauslöser für Dial
+      description: Sätze, mit denen das Zifferblatt ausgewählt wird.
+      default:
+        - "zeige das Zifferblatt"
+        - "schalte auf das Zifferblatt"
+      selector:
+        text:
+          multiple: true
+    face_sentences:
+      name: Satzauslöser für Face
+      description: Sätze, mit denen das Gesicht ausgewählt wird.
+      default:
+        - "zeige das Gesicht"
+        - "schalte auf das Gesicht"
+      selector:
+        text:
+          multiple: true
+
+triggers:
+  - trigger: conversation
+    command: !input clock_sentences
+    id: clock
+  - trigger: conversation
+    command: !input dial_sentences
+    id: dial
+  - trigger: conversation
+    command: !input face_sentences
+    id: face
+
+actions:
+  - choose:
+      - conditions: "{{ trigger.id == 'clock' }}"
+        sequence:
+          - action: select.select_option
+            target:
+              entity_id: !input standby_page
+            data:
+              option: Clock
+          - set_conversation_response: "Ich zeige die Uhr."
+      - conditions: "{{ trigger.id == 'dial' }}"
+        sequence:
+          - action: select.select_option
+            target:
+              entity_id: !input standby_page
+            data:
+              option: Dial
+          - set_conversation_response: "Ich zeige das Zifferblatt."
+      - conditions: "{{ trigger.id == 'face' }}"
+        sequence:
+          - action: select.select_option
+            target:
+              entity_id: !input standby_page
+            data:
+              option: Face
+          - set_conversation_response: "Ich zeige das Gesicht."
