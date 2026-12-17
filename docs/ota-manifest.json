@@ -1,13 +1,13 @@
 {
   "name": "Lumi",
-  "version": "0.5.14",
+  "version": "0.5.15",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "firmware.ota.bin",
-        "md5": "e5f797d731798d077dbda07bc36f44d9",
-        "release_url": "https://github.com/mohoel/home-assistant-voice-display/releases/tag/v0.5.14"
+        "md5": "84a5840c58212cb9db098d17c83de2fe",
+        "release_url": "https://github.com/vivaeltopo/home-assistant-voice-display/releases/tag/v0.5.15"
       }
     }
   ]
