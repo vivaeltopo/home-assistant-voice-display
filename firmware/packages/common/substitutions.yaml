@@ -41,11 +41,8 @@ color_replying: "0x4CAF50"
 color_error: "0xF44336"
 # Timer-Ring am Bildschirmrand und die Glocke beim Klingeln.
 color_timer: "0xFF9800"
-# Ergebnisfarbe - an drei Stellen: der Haken nach einem Befehl ohne
-# Rueckmeldung ("Eingeschaltet") auf page_main, die Trennlinie und die
-# Einheit der Messwertanzeige (siehe result_* unten), und das Gesicht auf
-# page_face, wenn dort statt des Hakens eine Bestaetigung faellig ist (siehe
-# color_face weiter unten).
+# Startfarbe fuer Ergebnis-Widgets; nach dem Start gilt die einstellbare
+# Antwortfarbe auch fuer Bestaetigungen, Messwerte und Wetter.
 color_result: "0x4CAF50"
 
 # Texte

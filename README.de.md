@@ -263,7 +263,7 @@ rechts durch die Standby-Seiten.
 | **Standby Timeout** | Wie lange der Bildschirm nach der letzten Berührung anbleibt, bevor er ausgeht (Sekunden, 5–300). |
 | **Standby Brightness** | Helligkeit von Clock, Dial, wartendem Face sowie den Statusicons bei Stummschaltung/Verbindungsabbruch (Prozent, 10–100, Standard 80). |
 | **Display Brightness** | Helligkeit in aktiven Zuständen: Zuhören, Verarbeitung, Antwort, Ergebnis, Fehler, Hinweis und klingelnder Timer (Prozent, 10–100, Standard 100). |
-| **Listening Color**, **Answering Color** | Farbe des Zuhörsymbols (auch beim Face) und der Antwortbalken. Farbname oder `#RRGGBB` eingeben; Standard `#03A9F4` und `#4CAF50`. Das sprechende Face behält seine neutrale Farbe. |
+| **Display Listening Color**, **Display Answering Color** | Farben für Zuhören und Antworten, einschließlich Face und Ergebnisakzenten. Farbname oder `#RRGGBB` eingeben; Standard `#03A9F4` und `#4CAF50`. |
 | **Display** | Ein/Aus-Schalter des Bildschirms; Einschalten aus HA weckt den Bildschirm für die Standby-Zeit. |
 | **Microphone Muted**, **Wake Word Engine**, **Wake Word Sensitivity** | Sprachbetrieb. |
 | **Recognized Text**, **Response** | Frage und Antwort des letzten Vorgangs. |
