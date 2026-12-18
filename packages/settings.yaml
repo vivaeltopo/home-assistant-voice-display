@@ -34,7 +34,7 @@ globals:
 text:
   - platform: template
     id: txt_listening_color
-    name: "Listening Color"
+    name: "16 - Listening Color"
     icon: mdi:palette
     entity_category: config
     mode: text
@@ -59,7 +59,7 @@ text:
 
   - platform: template
     id: txt_replying_color
-    name: "Answering Color"
+    name: "17 - Answering Color"
     icon: mdi:palette
     entity_category: config
     mode: text
@@ -89,7 +89,7 @@ select:
   # Die Touch-Koordinaten dreht LVGL selbst mit.
   - platform: template
     id: sel_rotation
-    name: "Orientation"
+    name: "09 - Orientation"
     icon: mdi:screen-rotation
     entity_category: config
     optimistic: true
@@ -130,7 +130,7 @@ select:
   # sie schoebe ein Umschalten mitten im Antworten die Uhr ins Bild.
   - platform: template
     id: sel_standby_page
-    name: "Standby Page"
+    name: "10 - Standby Page"
     icon: mdi:monitor-dashboard
     entity_category: config
     optimistic: true
@@ -166,7 +166,7 @@ select:
   # laufenden Timernamen.
   - platform: template
     id: sel_display_language
-    name: "Display Language"
+    name: "11 - Display Language"
     icon: mdi:translate
     entity_category: config
     optimistic: true
@@ -198,7 +198,7 @@ number:
   # greift also ohne Neustart.
   - platform: template
     id: num_standby_timeout
-    name: "Standby Timeout"
+    name: "15 - Standby Timeout"
     icon: mdi:timer-outline
     entity_category: config
     optimistic: true
@@ -227,7 +227,7 @@ number:
   # Standby-Helligkeit zurueck, obwohl der Bildschirm die ganze Zeit wach war.
   - platform: template
     id: num_standby_brightness
-    name: "Standby Brightness"
+    name: "14 - Standby Brightness"
     icon: mdi:brightness-6
     entity_category: config
     optimistic: true
@@ -248,7 +248,7 @@ number:
   # es active_brightness vorher fest vorgab.
   - platform: template
     id: num_display_brightness
-    name: "Display Brightness"
+    name: "13 - Display Brightness"
     icon: mdi:brightness-7
     entity_category: config
     optimistic: true
@@ -266,7 +266,7 @@ switch:
   # Speicherung im Flash und Synchronisation mit Home Assistant.
   - platform: template
     id: sw_swipe_standby_page
-    name: "Swipe Standby Pages"
+    name: "12 - Swipe Standby Pages"
     icon: mdi:gesture-swipe-horizontal
     entity_category: config
     optimistic: true

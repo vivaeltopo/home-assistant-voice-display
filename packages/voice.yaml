@@ -853,7 +853,7 @@ select:
   # Wake Word in Home Assistant (openWakeWord).
   - platform: template
     id: wake_word_engine_location
-    name: "Wake Word Engine"
+    name: "06 - Wake Word Engine"
     icon: mdi:account-voice
     optimistic: true
     restore_value: true
@@ -885,7 +885,7 @@ select:
 
   - platform: template
     id: wake_word_sensitivity
-    name: "Wake Word Sensitivity"
+    name: "07 - Wake Word Sensitivity"
     icon: mdi:tune
     optimistic: true
     restore_value: true

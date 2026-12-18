@@ -304,5 +304,5 @@ text_sensor:
 
 button:
   - platform: restart
-    name: "Restart"
+    name: "01 - Restart"
     entity_category: config

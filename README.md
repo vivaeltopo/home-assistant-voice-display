@@ -58,8 +58,8 @@ no cloud, no app. On the touchscreen, tapping wakes the display, dismisses a
 standby view, or cancels an ongoing voice interaction, swiping left or right
 switches between standby pages (configurable), and a single tap and a double
 tap can additionally be used as events for your own automations.
-**Orientation**, **Standby Page**, **Wake Word Engine**, **Microphone
-Muted**, and brightness are all ordinary Home Assistant entities (the
+**09 - Orientation**, **10 - Standby Page**, **06 - Wake Word Engine**,
+**Microphone Muted**, and brightness are all ordinary Home Assistant entities (the
 entity names themselves are English, independent of Home Assistant's
 language setting — see [Usage](#usage)).
 
@@ -226,22 +226,31 @@ enabled.
 
 | Entity (name in Home Assistant) | Effect |
 |---|---|
-| **Orientation** | Rotates the image in 90-degree steps (0/90/180/270), touch coordinates rotate along with it. |
-| **Standby Page** | Clock, Dial, or Face. While a timer runs, standby shows the countdown regardless of this setting. |
-| **Swipe Standby Pages** | Allows swiping left or right on an active standby view to cycle through Clock, Dial, and Face (default on). |
-| **Display Language** | Language of the date line on the Clock standby page (`English` or `German`, default `English`). |
-| **Standby Timeout** | How long the screen stays on after the last touch before it turns off (seconds, 5–300). |
-| **Standby Brightness** | Brightness of Clock, Dial, idle Face, and the muted/disconnected status icons (percent, 10–100, default 80). |
-| **Display Brightness** | Brightness during active states: listening, processing, reply, results, errors, hints, and a ringing timer (percent, 10–100, default 100). |
-| **Listening Color**, **Answering Color** | Color of the listening icon (also the listening Face) and the answering bars. Enter a color name or `#RRGGBB`; defaults are `#03A9F4` and `#4CAF50`. The speaking Face keeps its neutral color. |
+| **01 - Restart** | Restarts the device. |
+| **Activation Word 1**, **Assistant 1**, **Activation Word 2**, **Assistant 2** | Assist settings created by Home Assistant; their names cannot be numbered through firmware. |
+| **06 - Wake Word Engine**, **07 - Wake Word Sensitivity** | Voice operation. |
+| **Finished Speaking Detection** | Assist setting created by Home Assistant to detect when speech has ended; its name cannot be numbered through firmware. |
+| **09 - Orientation** | Rotates the image in 90-degree steps (0/90/180/270), touch coordinates rotate along with it. |
+| **10 - Standby Page** | Clock, Dial, or Face. While a timer runs, standby shows the countdown regardless of this setting. |
+| **11 - Display Language** | Language of the date line on the Clock standby page (`English` or `German`, default `English`). |
+| **12 - Swipe Standby Pages** | Allows swiping left or right on an active standby view to cycle through Clock, Dial, and Face (default on). |
+| **13 - Display Brightness** | Brightness during active states: listening, processing, reply, results, errors, hints, and a ringing timer (percent, 10–100, default 100). |
+| **14 - Standby Brightness** | Brightness of Clock, Dial, idle Face, and the muted/disconnected status icons (percent, 10–100, default 80). |
+| **15 - Standby Timeout** | How long the screen stays on after the last touch before it turns off (seconds, 5–300). |
+| **16 - Listening Color**, **17 - Answering Color** | Color of the listening icon (also the listening Face) and the answering bars. Enter a color name or `#RRGGBB`; defaults are `#03A9F4` and `#4CAF50`. The speaking Face keeps its neutral color. |
 | **Display** | On/off state of the screen; turning it on from HA wakes the screen for the standby timeout. |
-| **Microphone Muted**, **Wake Word Engine**, **Wake Word Sensitivity** | Voice operation. |
+| **Microphone Muted** | Mutes or enables the microphone. |
 | **Recognized Text**, **Response** | Question and answer of the last interaction. |
 | **Next Timer**, **Next Timer Name** | Remaining time of the next-due timer as `H:MM:SS` (e.g. `0:09:58`), and its name; both empty while no timer is running. |
 | **Display Touch** (event) | `single_press` on a tap, `double_press` on a double tap, and `swipe_left`/`swipe_right` when swiping on a standby page with **Swipe Standby Pages** enabled — only while idle; during a voice interaction, tapping cancels instead. |
 | **Battery**, **Charging**, **Mains Power** | Optional battery diagnostics for a connected Li-Ion cell (disabled by default in Home Assistant; charging automatically pauses at 100% on USB-C power). |
 
 All settings survive a restart.
+
+The numbered names order entries named by the firmware. Activation-word,
+assistant, and speech-pause controls are created by Home Assistant and cannot
+be prefixed through firmware; rename them in Home Assistant if you want them
+included in the ordering.
 
 Color names are case-insensitive: black, white, red, green, blue, yellow,
 orange, purple, pink, cyan/aqua, magenta/fuchsia, lime, gray/grey, silver,
