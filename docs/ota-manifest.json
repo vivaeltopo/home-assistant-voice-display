@@ -6,7 +6,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "firmware.ota.bin",
-        "md5": "618900a8a7cfc72cc09ecfb5514c4b62",
+        "md5": "113ab767d9bf504c803303799b35c825",
         "release_url": "https://github.com/vivaeltopo/home-assistant-voice-display/releases/tag/v0.5.15"
       }
     }
