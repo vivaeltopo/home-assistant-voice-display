@@ -231,6 +231,9 @@ enabled.
 | **Swipe Standby Pages** | Allows swiping left or right on an active standby view to cycle through Clock, Dial, and Face (default on). |
 | **Display Language** | Language of the date line on the Clock standby page (`English` or `German`, default `English`). |
 | **Standby Timeout** | How long the screen stays on after the last touch before it turns off (seconds, 5–300). |
+| **Wake Display on Sound** | Show the selected standby page when sound exceeds the threshold (default off). |
+| **Sound Wake Timeout** | How long the display stays on after the last qualifying sound (seconds, 5–300, default 30). |
+| **Sound Wake Threshold** | Microphone RMS level needed to wake the display (−60 to 0 dBFS, default −35). Lower values are more sensitive. |
 | **Standby Brightness** | Brightness of Clock, Dial, idle Face, and the muted/disconnected status icons (percent, 10–100, default 80). |
 | **Display Brightness** | Brightness during active states: listening, processing, reply, results, errors, hints, and a ringing timer (percent, 10–100, default 100). |
 | **Listening Color**, **Answering Color** | Color of the listening icon (also the listening Face) and the answering bars. Enter a color name or `#RRGGBB`; defaults are `#03A9F4` and `#4CAF50`. The speaking Face keeps its neutral color. |
@@ -242,6 +245,12 @@ enabled.
 | **Battery**, **Charging**, **Mains Power** | Optional battery diagnostics for a connected Li-Ion cell (disabled by default in Home Assistant; charging automatically pauses at 100% on USB-C power). |
 
 All settings survive a restart.
+
+Sound wake uses the existing microphone stream and does not start a voice
+interaction. The threshold is digital dBFS, not calibrated sound-pressure
+dB; adjust it for the room. It does not work while the microphone is muted or
+not capturing, including while the shared audio bus is used for playback.
+Qualifying sounds extend the timeout; the standby brightness and page apply.
 
 Color names are case-insensitive: black, white, red, green, blue, yellow,
 orange, purple, pink, cyan/aqua, magenta/fuchsia, lime, gray/grey, silver,

@@ -221,7 +221,8 @@ lvgl:
                   && id(voice_assistant_phase) != ${phase_result}
                   && id(voice_assistant_phase) != ${phase_error}
                   && id(voice_assistant_phase) != ${phase_timer_ringing}
-                  && !id(hint_active);
+                  && !id(hint_active)
+                  && !id(sound_wake_return).is_running();
           then:
             - script.execute: sleep_display
 
@@ -1470,6 +1471,7 @@ script:
                       || id(voice_assistant_phase) == ${phase_not_ready})
                   && !id(hint_active);
           then:
+            - script.stop: sound_wake_return
             - if:
                 condition:
                   lambda: return id(voice_assistant_phase) == ${phase_idle};
@@ -1723,6 +1725,7 @@ script:
     mode: restart
     then:
       - script.stop: standby_return
+      - script.stop: sound_wake_return
       - if:
           condition:
             lambda: |-
@@ -1784,7 +1787,34 @@ script:
     mode: restart
     then:
       - delay: !lambda "return (uint32_t) id(num_standby_timeout).state * 1000;"
-      - script.execute: sleep_display
+      - if:
+          condition:
+            not:
+              script.is_running: sound_wake_return
+          then:
+            - script.execute: sleep_display
+
+  - id: sound_wake_return
+    mode: restart
+    then:
+      - script.stop: standby_return
+      - if:
+          condition:
+            or:
+              - lvgl.page.is_showing: page_off
+              - light.is_off: display_brightness
+          then:
+            - script.execute: show_standby_page
+            - light.turn_on:
+                id: display_level
+                brightness: !lambda "return id(num_standby_brightness).state / 100.0f;"
+            - light.turn_on: display_brightness
+      - delay: !lambda "return (uint32_t) id(num_sound_wake_timeout).state * 1000;"
+      - if:
+          condition:
+            lambda: return id(voice_assistant_phase) == ${phase_idle} && !id(hint_active);
+          then:
+            - script.execute: sleep_display
 
   # Welche Standby-Seite gezeigt wird, entscheidet sel_standby_page aus
   # packages/settings.yaml, und zwar ueber den Index: 0 Uhr, 1 Zifferblatt,
@@ -2292,6 +2322,17 @@ script:
 # das Lambda keinen Zustand zurueckzusetzen hat - anders als beim Mikrofon, das
 # darum ohne Guard bleibt.
 interval:
+  - interval: 100ms
+    then:
+      - lambda: |-
+          const bool enabled = id(boot_done) && id(sw_sound_wake).state && !id(mute).state;
+          sound_wake_detector.configure(enabled, id(num_sound_wake_threshold).state);
+          const bool detected = sound_wake_detector.take_detection();
+          if (enabled && detected && id(voice_assistant_phase) == ${phase_idle}
+              && !id(timer_ringing) && !id(hint_active)) {
+            id(sound_wake_return).execute();
+          }
+
   - interval: ${dot_step_time}
     then:
       - if:

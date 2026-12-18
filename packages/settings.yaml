@@ -187,6 +187,32 @@ select:
                   - script.execute: update_clock
 
 number:
+  - platform: template
+    id: num_sound_wake_timeout
+    name: "Sound Wake Timeout"
+    icon: mdi:timer-outline
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    min_value: 5
+    max_value: 300
+    step: 5
+    initial_value: 30
+    unit_of_measurement: s
+
+  - platform: template
+    id: num_sound_wake_threshold
+    name: "Sound Wake Threshold"
+    icon: mdi:volume-high
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    min_value: -60
+    max_value: 0
+    step: 1
+    initial_value: -35
+    unit_of_measurement: dBFS
+
   # Standby-Zeit in Sekunden: so lange bleibt Uhr/Zifferblatt/Gesicht nach
   # einem Tippen sichtbar, bevor sleep_display den Bildschirm ganz ausschaltet
   # (packages/ui.yaml). War frueher die Substitution standby_timeout und damit
@@ -260,6 +286,23 @@ number:
     unit_of_measurement: "%"
 
 switch:
+  - platform: template
+    id: sw_sound_wake
+    name: "Wake Display on Sound"
+    icon: mdi:volume-high
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_off:
+      - if:
+          condition:
+            and:
+              - lambda: return id(boot_done);
+              - script.is_running: sound_wake_return
+          then:
+            - script.stop: sound_wake_return
+            - script.execute: standby_return
+
   # Erlaubt horizontales Wischen (links/rechts) auf einer sichtbaren
   # Standby-Seite, um direkt am Geraet zwischen den
   # Ansichten zu wechseln. Aktualisiert dabei sel_standby_page inklusive
