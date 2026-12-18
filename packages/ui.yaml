@@ -1337,8 +1337,7 @@ script:
           }
 
           // Glyph und Farbe des Statusicons. Seit dem Wegfall des Rings traegt
-          // das Icon die Farbcodierung; Farben und Phasen sind beide feste
-          // Substitutions aus common-substitutions.yaml.
+          // das Icon die Farbcodierung.
           const char *glyph = nullptr;
           int farbe = ${color_text_dim};
 
@@ -1398,7 +1397,7 @@ script:
               // auf einen neuen Befehl. Beide Glyphen atmen (interval: am
               // Dateiende).
               glyph = id(is_followup) ? "\U0000EB8B" : "\U0000E31D";
-              farbe = ${color_listening};
+              farbe = id(listening_color);
               break;
 
             case ${phase_error}:
@@ -2495,6 +2494,7 @@ interval:
                 static uint32_t t = 0;              // Takte, seit es laeuft
                 static int last_phase = -1;
                 static int last_result_kind = -1;
+                static uint32_t last_listening_color = UINT32_MAX;
                 static float ex = 0, ey = 0;        // Blickversatz, laufend
                 static float tx = 0, ty = 0;        //                 Ziel
                 static float esl = 1.0f, esr = 1.0f;  // Augenskalierung l/r
@@ -2535,9 +2535,11 @@ interval:
                 const int phase = id(voice_assistant_phase);
                 const int rkind =
                     (phase == ${phase_result}) ? id(result_kind) : 0;
-                if (phase != last_phase || rkind != last_result_kind) {
+                if (phase != last_phase || rkind != last_result_kind ||
+                    (phase == ${phase_listening} && id(listening_color) != last_listening_color)) {
                   last_phase = phase;
                   last_result_kind = rkind;
+                  last_listening_color = id(listening_color);
                   // Marotten und Lidschlag gehoeren dem Warten. Wer angesprochen
                   // wird, streckt nicht die Zunge heraus.
                   quirk = 0;
@@ -2551,8 +2553,8 @@ interval:
                     look_at = t;  // sofort einen neuen Blick werfen
 
                   // Augen und Mund tragen die Phase ueber ihre eigene Farbe -
-                  // blau beim Zuhoeren, orange bei der Verarbeitung, gruen
-                  // bei einer Bestaetigung, sonst die neutrale Gesichtsfarbe.
+                  // die eingestellte Farbe beim Zuhoeren, orange bei der
+                  // Verarbeitung, gruen bei einer Bestaetigung, sonst neutral.
                   // Kein zusaetzliches Widget, kein Weichzeichner: nur ein
                   // Farbwechsel an ohnehin vorhandenen, schon leuchtenden
                   // Teilen (auch ihr vorhandener Glow, shadow_color, zieht mit
@@ -2575,7 +2577,7 @@ interval:
                   // result_kind (samt last_result_kind oben) statt nur auf
                   // die Phase.
                   const int gesichtsfarbe =
-                      (phase == ${phase_listening}) ? ${color_listening}
+                      (phase == ${phase_listening}) ? id(listening_color)
                       : (phase == ${phase_thinking}) ? ${color_thinking}
                       : (rkind == 2) ? ${color_result}
                       : ${color_face};
