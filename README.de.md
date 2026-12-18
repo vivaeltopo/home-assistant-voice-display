@@ -228,9 +228,6 @@ rechts durch die Standby-Seiten.
 | **Swipe Standby Pages** | Erlaubt Wischen nach links oder rechts auf einer sichtbaren Standby-Seite, um zwischen Clock, Dial und Face zu wechseln (Standard an). |
 | **Display Language** | Sprache der Datumszeile auf der Clock-Standby-Seite (`English` oder `German`, Standard `English`). |
 | **Standby Timeout** | Wie lange der Bildschirm nach der letzten Berührung anbleibt, bevor er ausgeht (Sekunden, 5–300). |
-| **Wake Display on Sound** | Zeigt bei Geräuschen über dem Schwellwert die gewählte Standby-Seite (Standard aus). |
-| **Sound Wake Timeout** | Wie lange das Display nach dem letzten ausreichend lauten Geräusch anbleibt (Sekunden, 5–300, Standard 30). |
-| **Sound Wake Threshold** | Erforderlicher RMS-Mikrofonpegel (−60 bis 0 dBFS, Standard −35). Niedrigere Werte sind empfindlicher. |
 | **Standby Brightness** | Helligkeit von Clock, Dial, wartendem Face sowie den Statusicons bei Stummschaltung/Verbindungsabbruch (Prozent, 10–100, Standard 80). |
 | **Display Brightness** | Helligkeit in aktiven Zuständen: Zuhören, Verarbeitung, Antwort, Ergebnis, Fehler, Hinweis und klingelnder Timer (Prozent, 10–100, Standard 100). |
 | **Listening Color**, **Answering Color** | Farbe des Zuhörsymbols (auch beim Face) und der Antwortbalken. Farbname oder `#RRGGBB` eingeben; Standard `#03A9F4` und `#4CAF50`. Das sprechende Face behält seine neutrale Farbe. |
@@ -242,13 +239,6 @@ rechts durch die Standby-Seiten.
 | **Battery**, **Charging**, **Mains Power** | Optionale Akku-Diagnose für einen angeschlossenen Li-Ion-Akku (in Home Assistant standardmäßig deaktiviert; bei 100 % am USB-C-Netzteil pausiert das Laden automatisch). |
 
 Alle Einstellungen überstehen einen Neustart.
-
-Die Geräuscherkennung nutzt den vorhandenen Mikrofonstream und startet keinen
-Sprachvorgang. Der Schwellwert ist ein digitaler dBFS-Wert, kein kalibrierter
-Schalldruckpegel; er muss an den Raum angepasst werden. Bei stummgeschaltetem
-oder nicht aufnehmendem Mikrofon funktioniert sie nicht, auch nicht während
-der Wiedergabe über den gemeinsamen Audiobus. Weitere ausreichend laute
-Geräusche verlängern die Zeit; es gelten Standby-Seite und -Helligkeit.
 
 Farbnamen sind unabhängig von Groß-/Kleinschreibung: black, white, red,
 green, blue, yellow, orange, purple, pink, cyan/aqua, magenta/fuchsia, lime,

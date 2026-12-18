@@ -5,7 +5,6 @@ esphome:
   friendly_name: ${friendly_name}
   includes:
     - voice_colors.h
-    - sound_wake.h
   # Haengt zur Laufzeit die letzten 6 Hexzeichen der tatsaechlichen
   # Chip-MAC an den Namen an (z.B. lumi-a0d0a8) - nicht beim Compile,
   # sondern beim Booten auf dem jeweiligen Geraet gelesen. Das ist der
@@ -46,10 +45,6 @@ esphome:
         - globals.set:
             id: boot_done
             value: "true"
-        - lambda: |-
-            id(mic).add_data_callback([](const esphome::microphone::AudioCapture &capture) {
-              sound_wake_detector.process(capture.data.data(), capture.data.size());
-            });
         - script.execute: apply_rotation
         - component.update: txt_listening_color
         - component.update: txt_replying_color

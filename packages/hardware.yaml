@@ -181,7 +181,6 @@ touchscreen:
     # damit ein horizontales Wischen die Seite wechselt statt den Bildschirm
     # sofort beim ersten Kontakt auszuschalten.
     on_touch:
-      - script.stop: sound_wake_return
       - lambda: |-
           id(touch_start_x) = touch.x;
           id(touch_start_y) = touch.y;
