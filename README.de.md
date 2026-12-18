@@ -54,8 +54,8 @@ Bedienseite, keine Cloud, keine App. Auf dem Touchscreen weckt Antippen das
 Display, blendet die Standby-Ansicht aus oder bricht einen laufenden
 Sprachvorgang ab, Wischen nach links oder rechts wechselt auf Wunsch zwischen
 den Standby-Seiten, und Tipp sowie Doppeltipp lassen sich zusätzlich als
-Events für eigene Automationen nutzen. **09 - Orientation**, **10 - Standby Page**,
-**06 - Wake Word Engine**, **Microphone Muted** und Helligkeit sind ganz normale
+Events für eigene Automationen nutzen. **Orientation**, **Standby Page**, **Wake Word
+Engine**, **Microphone Muted** und Helligkeit sind ganz normale
 Home-Assistant-Entities (die Entity-Namen selbst sind englisch, unabhängig
 von der HA-Spracheinstellung — siehe [Bedienung](#bedienung)).
 
@@ -223,31 +223,22 @@ rechts durch die Standby-Seiten.
 
 | Entity (Name in Home Assistant) | Wirkung |
 |---|---|
-| **01 - Restart** | Startet das Gerät neu. |
-| **Activation Word 1**, **Assistant 1**, **Activation Word 2**, **Assistant 2** | Von Home Assistant erzeugte Assist-Einstellungen; ihre Namen lassen sich nicht über die Firmware nummerieren. |
-| **06 - Wake Word Engine**, **07 - Wake Word Sensitivity** | Sprachbetrieb. |
-| **Finished Speaking Detection** | Von Home Assistant erzeugte Assist-Einstellung zur Erkennung des Sprechendes; ihr Name lässt sich nicht über die Firmware nummerieren. |
-| **09 - Orientation** | Dreht das Bild in 90-Grad-Schritten (0/90/180/270), Touch-Koordinaten drehen mit. |
-| **10 - Standby Page** | Clock, Dial oder Face. Läuft ein Timer, zeigt der Standby unabhängig davon den Countdown. |
-| **11 - Display Language** | Sprache der Datumszeile auf der Clock-Standby-Seite (`English` oder `German`, Standard `English`). |
-| **12 - Swipe Standby Pages** | Erlaubt Wischen nach links oder rechts auf einer sichtbaren Standby-Seite, um zwischen Clock, Dial und Face zu wechseln (Standard an). |
-| **13 - Display Brightness** | Helligkeit in aktiven Zuständen: Zuhören, Verarbeitung, Antwort, Ergebnis, Fehler, Hinweis und klingelnder Timer (Prozent, 10–100, Standard 100). |
-| **14 - Standby Brightness** | Helligkeit von Clock, Dial, wartendem Face sowie den Statusicons bei Stummschaltung/Verbindungsabbruch (Prozent, 10–100, Standard 80). |
-| **15 - Standby Timeout** | Wie lange der Bildschirm nach der letzten Berührung anbleibt, bevor er ausgeht (Sekunden, 5–300). |
-| **16 - Listening Color**, **17 - Answering Color** | Farbe des Zuhörsymbols (auch beim Face) und der Antwortbalken. Farbname oder `#RRGGBB` eingeben; Standard `#03A9F4` und `#4CAF50`. Das sprechende Face behält seine neutrale Farbe. |
+| **Orientation** | Dreht das Bild in 90-Grad-Schritten (0/90/180/270), Touch-Koordinaten drehen mit. |
+| **Standby Page** | Clock, Dial oder Face. Läuft ein Timer, zeigt der Standby unabhängig davon den Countdown. |
+| **Swipe Standby Pages** | Erlaubt Wischen nach links oder rechts auf einer sichtbaren Standby-Seite, um zwischen Clock, Dial und Face zu wechseln (Standard an). |
+| **Display Language** | Sprache der Datumszeile auf der Clock-Standby-Seite (`English` oder `German`, Standard `English`). |
+| **Standby Timeout** | Wie lange der Bildschirm nach der letzten Berührung anbleibt, bevor er ausgeht (Sekunden, 5–300). |
+| **Standby Brightness** | Helligkeit von Clock, Dial, wartendem Face sowie den Statusicons bei Stummschaltung/Verbindungsabbruch (Prozent, 10–100, Standard 80). |
+| **Display Brightness** | Helligkeit in aktiven Zuständen: Zuhören, Verarbeitung, Antwort, Ergebnis, Fehler, Hinweis und klingelnder Timer (Prozent, 10–100, Standard 100). |
+| **Listening Color**, **Answering Color** | Farbe des Zuhörsymbols (auch beim Face) und der Antwortbalken. Farbname oder `#RRGGBB` eingeben; Standard `#03A9F4` und `#4CAF50`. Das sprechende Face behält seine neutrale Farbe. |
 | **Display** | Ein/Aus-Schalter des Bildschirms; Einschalten aus HA weckt den Bildschirm für die Standby-Zeit. |
-| **Microphone Muted** | Schaltet das Mikrofon stumm oder aktiv. |
+| **Microphone Muted**, **Wake Word Engine**, **Wake Word Sensitivity** | Sprachbetrieb. |
 | **Recognized Text**, **Response** | Frage und Antwort des letzten Vorgangs. |
 | **Next Timer**, **Next Timer Name** | Restzeit des nächstfälligen Timers als `H:MM:SS` (z. B. `0:09:58`) und dessen Name; beide leer, solange kein Timer läuft. |
 | **Display Touch** (Event) | `single_press` bei einem Tipp, `double_press` bei einem Doppeltipp sowie `swipe_left`/`swipe_right` beim Wischen auf einer Standby-Seite (bei aktiviertem **Swipe Standby Pages**) — nur im Wartezustand; während eines Sprachvorgangs bricht Tippen stattdessen ab. |
 | **Battery**, **Charging**, **Mains Power** | Optionale Akku-Diagnose für einen angeschlossenen Li-Ion-Akku (in Home Assistant standardmäßig deaktiviert; bei 100 % am USB-C-Netzteil pausiert das Laden automatisch). |
 
 Alle Einstellungen überstehen einen Neustart.
-
-Die nummerierten Namen ordnen die von der Firmware benannten Einträge. Die
-Aktivierungswort-, Assistent- und Spracherkennungspausen-Einträge werden von
-Home Assistant erzeugt; ihre Namen lassen sich nicht über die Firmware
-präfixieren und müssen bei Bedarf direkt in Home Assistant umbenannt werden.
 
 Farbnamen sind unabhängig von Groß-/Kleinschreibung: black, white, red,
 green, blue, yellow, orange, purple, pink, cyan/aqua, magenta/fuchsia, lime,
