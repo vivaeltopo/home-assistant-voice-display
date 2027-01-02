@@ -52,7 +52,9 @@ blueprint:
     The target search checks in this order: a player or area name in the
     sentence, then the area of the addressed Assist device. If there's no
     Music Assistant player there, the command fails — there's no further
-    fallback player.
+    fallback player. If the named place is unknown, it may be part of the
+    title ("House in the Country"): the blueprint then searches for the
+    whole title and plays it in your own room only if it really finds it.
 
     Before playing anything, the blueprint itself searches with
     `music_assistant.search` (25 candidates instead of the 8 that
@@ -66,7 +68,7 @@ blueprint:
     slower.
 
     Search and playback run in the background: the automation triggers
-    itself a second time through the event `lumi_musik_abspielen` and
+    itself a second time through the event `lumi_musik_abspielen_en` and
     answers right away. That way Lumi doesn't go silent when a music service
     takes a long time, for instance because Spotify is rate limiting. The
     answer therefore says "starting", not "playing": if playback fails after
@@ -161,10 +163,27 @@ actions:
               {% endif %}
             {% endfor %}
             {{ ns.uris }}
+          # Additions such as "(Remastered)" follow the spoken title.
+          mass_prefix_uris: >-
+            {% set results = mass_search[mass_result_field]
+               if mass_search is defined and mass_search is mapping else [] %}
+            {% set ns = namespace(uris=[]) %}
+            {% for result in results %}
+              {% if (result.name | lower).startswith(medium | lower) %}
+                {% set ns.uris = ns.uris + [result.uri] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.uris }}
           play_data:
-            media_id: "{{ (mass_exact_uris or mass_all_uris) | first | default(medium) }}"
+            media_id: "{{ (mass_exact_uris or mass_prefix_uris or mass_all_uris) | first | default(medium) }}"
             media_type: "{{ media_type_id }}"
             artist: "{{ artist }}"
+      - if:
+          - condition: template
+            value_template: >-
+              {{ trigger.event.data.match_only and not (mass_exact_uris or mass_prefix_uris) }}
+        then:
+          - stop: Found neither a speaker nor a title with this name.
       - alias: Send the medium to the resolved Music Assistant player
         action: music_assistant.play_media
         target:
@@ -202,10 +221,21 @@ actions:
            | select('in', mass_players) | expand
            | rejectattr('attributes.device_class', 'eq', 'tv')
            | map(attribute='entity_id') | list }}
+      # "House in the Country": Home Assistant takes "Country" for the target.
+      # If there's neither a room nor a player with that name, it may belong to
+      # the title. The background run then only plays a real match.
+      full_title: >-
+        {% set sentence = trigger.sentence | trim | regex_replace('[.!?]+$', '') %}
+        {% set pos = (sentence | lower).find(' ' ~ (trigger.slots.medium | trim | lower) ~ ' ') %}
+        {% set room = areas() | map('area_name')
+           | select('match', target_name ~ '$', ignorecase=true) | list %}
+        {{ sentence[pos + 1:]
+           if target_name and not artist and pos >= 0 and not room
+              and not player_by_name else '' }}
       media_player_target: |
         {{ player_by_name or player_by_area_name
            or (player_by_device_area
-               if (target_name | default('', true) | trim == '') else []) }}
+               if full_title or (target_name | default('', true) | trim == '') else []) }}
       media_player_name: "{{ media_player_target | map('state_attr', 'friendly_name') | join(', ') }}"
   # No fallback player anymore: without a match in the sentence, only the
   # area of the addressed Assist device counts (= "same room"). If there's
@@ -226,7 +256,13 @@ actions:
     event_data:
       source: "{{ this.entity_id }}"
       media_type: "{{ media_type_id }}"
-      medium: "{{ medium }}"
+      medium: "{{ full_title or medium }}"
       artist: "{{ artist }}"
       target: "{{ media_player_target }}"
-  - set_conversation_response: "Starting {{ medium }} on {{ media_player_name }}"
+      match_only: "{{ full_title != '' }}"
+  - set_conversation_response: >-
+      {% if full_title %}
+      I can't find a speaker called "{{ target_name }}". Searching for "{{ full_title }}" instead.
+      {% else %}
+      Starting {{ medium }} on {{ media_player_name }}
+      {% endif %}

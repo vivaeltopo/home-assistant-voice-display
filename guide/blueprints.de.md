@@ -183,10 +183,13 @@ dem Wort "Künstler"/"Band"/"Gruppe" ("… vom Künstler …" / "… von der Ban
 …"), sonst landet der Name als Teil des Titels/Albumnamens, was Music
 Assistant meist trotzdem findet, nur weniger präzise. Der optionale Zielraum bzw.
 das Zielgerät am Satzende wird zuerst gegen die Namen aller
-Music-Assistant-Player geprüft, dann gegen Bereichsnamen; ohne Treffer
-zählt der Bereich des ansprechenden Assist-Geräts — findet sich dort kein
-Music-Assistant-Player, bricht der Befehl mit einer gesprochenen
-Fehlermeldung ab, es gibt keinen weiteren Ausweich-Player.
+Music-Assistant-Player geprüft, dann gegen Bereichsnamen. Nennt der Satz
+kein Ziel, zählt der Bereich des ansprechenden Assist-Geräts — findet sich
+dort kein Music-Assistant-Player, bricht der Befehl mit einer gesprochenen
+Fehlermeldung ab, es gibt keinen weiteren Ausweich-Player. Ist das genannte
+Ziel unbekannt, könnte es zum Titel gehören („Spiele das Lied Ein Bett im
+Kornfeld"): Lumi sagt das, sucht nach dem ganzen Titel und spielt ihn im
+eigenen Raum nur, wenn es ihn wirklich gibt.
 
 Bevor etwas abgespielt wird, sucht das Blueprint selbst mit
 `music_assistant.search` nach einer eindeutigen Treffer-URI (25 Kandidaten,

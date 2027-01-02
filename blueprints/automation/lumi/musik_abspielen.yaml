@@ -50,7 +50,10 @@ blueprint:
     Die Zielsuche prüft in dieser Reihenfolge: ein Player- oder
     Bereichsname im Satz, sonst der Bereich des ansprechenden Assist-Geräts.
     Findet sich dort kein Music-Assistant-Player, bricht der Befehl ab — es
-    gibt keinen weiteren Ausweich-Player.
+    gibt keinen weiteren Ausweich-Player. Ist der genannte Ort unbekannt,
+    könnte er zum Titel gehören („Ein Bett im Kornfeld"): dann sucht das
+    Blueprint nach dem ganzen Titel und spielt im eigenen Raum nur, wenn es
+    ihn wirklich findet.
 
     Bevor etwas abgespielt wird, sucht das Blueprint selbst mit
     `music_assistant.search` (25 Kandidaten statt der 8, die `play_media`
@@ -64,7 +67,7 @@ blueprint:
     als ohne diesen Schritt, nur ein klein wenig langsamer.
 
     Suche und Wiedergabe laufen im Hintergrund: die Automation löst sich
-    selbst über das Ereignis `lumi_musik_abspielen` ein zweites Mal aus und
+    selbst über das Ereignis `lumi_musik_abspielen_de` ein zweites Mal aus und
     antwortet sofort. So bleibt Lumi nicht stumm, wenn ein Musikdienst lange
     braucht — etwa weil Spotify gerade drosselt. Die Antwort heißt deshalb
     „startet", nicht „läuft": scheitert die Wiedergabe danach, steht das nur
@@ -159,10 +162,27 @@ actions:
               {% endif %}
             {% endfor %}
             {{ ns.uris }}
+          # Zusaetze wie "(Remastered)" stehen hinter dem gesprochenen Titel.
+          mass_anfang_uris: >-
+            {% set treffer = mass_suche[mass_ergebnisfeld]
+               if mass_suche is defined and mass_suche is mapping else [] %}
+            {% set ns = namespace(uris=[]) %}
+            {% for eintrag in treffer %}
+              {% if (eintrag.name | lower).startswith(medium | lower) %}
+                {% set ns.uris = ns.uris + [eintrag.uri] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.uris }}
           spieldaten:
-            media_id: "{{ (mass_exakte_uris or mass_alle_uris) | first | default(medium) }}"
+            media_id: "{{ (mass_exakte_uris or mass_anfang_uris or mass_alle_uris) | first | default(medium) }}"
             media_type: "{{ medientyp }}"
             artist: "{{ kuenstler }}"
+      - if:
+          - condition: template
+            value_template: >-
+              {{ trigger.event.data.nur_treffer and not (mass_exakte_uris or mass_anfang_uris) }}
+        then:
+          - stop: Weder ein Lautsprecher noch ein Titel mit diesem Namen gefunden.
       - alias: Medium an den ermittelten Music-Assistant-Player schicken
         action: music_assistant.play_media
         target:
@@ -200,10 +220,21 @@ actions:
            | select('in', mass_spieler) | expand
            | rejectattr('attributes.device_class', 'eq', 'tv')
            | map(attribute='entity_id') | list }}
+      # "Ein Bett im Kornfeld": Home Assistant haelt "Kornfeld" fuer das Ziel.
+      # Gibt es weder Raum noch Player dieses Namens, gehoert er vielleicht zum
+      # Titel. Der Hintergrundlauf spielt dann nur bei einem echten Treffer.
+      voller_titel: >-
+        {% set satz = trigger.sentence | trim | regex_replace('[.!?]+$', '') %}
+        {% set pos = (satz | lower).find(' ' ~ (trigger.slots.medium | trim | lower) ~ ' ') %}
+        {% set raum = areas() | map('area_name')
+           | select('match', ziel_name ~ '$', ignorecase=true) | list %}
+        {{ satz[pos + 1:]
+           if ziel_name and not kuenstler and pos >= 0 and not raum
+              and not spieler_nach_playername else '' }}
       media_player_ziel: |
         {{ spieler_nach_playername or spieler_nach_bereichsname
            or (spieler_nach_geraetebereich
-               if (ziel_name | default('', true) | trim == '') else []) }}
+               if voller_titel or (ziel_name | default('', true) | trim == '') else []) }}
       media_player_name: "{{ media_player_ziel | map('state_attr', 'friendly_name') | join(', ') }}"
   # Kein Ausweich-Player mehr: ohne Treffer im Satz zaehlt ausschliesslich
   # der Bereich des ansprechenden Assist-Geraets (= "gleicher Raum"). Findet
@@ -225,7 +256,13 @@ actions:
     event_data:
       source: "{{ this.entity_id }}"
       medientyp: "{{ medientyp }}"
-      medium: "{{ medium }}"
+      medium: "{{ voller_titel or medium }}"
       kuenstler: "{{ kuenstler }}"
       ziel: "{{ media_player_ziel }}"
-  - set_conversation_response: "{{ medium }} startet auf {{ media_player_name }}"
+      nur_treffer: "{{ voller_titel != '' }}"
+  - set_conversation_response: >-
+      {% if voller_titel %}
+      Einen Lautsprecher „{{ ziel_name }}“ finde ich nicht. Ich suche nach „{{ voller_titel }}“.
+      {% else %}
+      {{ medium }} startet auf {{ media_player_name }}
+      {% endif %}

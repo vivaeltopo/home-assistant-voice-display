@@ -187,10 +187,12 @@ the word "artist"/"band"/"group", otherwise the name ends up as part of
 the title/album name, which Music Assistant usually still finds, just
 less precisely. The optional target room or device at the end of the
 sentence is first checked against the names of all Music Assistant
-players, then against area names; without a match, the area of the
-addressed Assist device counts — if there's no Music Assistant player
-there, the command fails with a spoken error message, there's no further
-fallback player.
+players, then against area names. If the sentence names no target, the
+area of the addressed Assist device counts — if there's no Music Assistant
+player there, the command fails with a spoken error message, there's no
+further fallback player. If the named target is unknown, it may be part of
+the title ("Play the song House in the Country"): Lumi says so, searches for
+the whole title and plays it in your own room only if it really exists.
 
 Before playing anything, the blueprint itself searches with
 `music_assistant.search` for a unique matching URI (25 candidates,
