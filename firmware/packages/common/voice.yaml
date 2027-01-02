@@ -130,9 +130,9 @@ globals:
     type: bool
     restore_value: false
     initial_value: "false"
-  # Only this turn's announcement counts as a TTS playback start. on_end may
-  # arrive before the media player begins, and is_playing may be false between
-  # decoding and I2S shutdown. Marked in hardware.yaml/on_announcement.
+  # Wird erst gesetzt, wenn der Speaker tatsaechlich spielt. Das fruehere
+  # ANNOUNCING-Ereignis kann noch vor dem ersten Audio liegen; end_session
+  # wartet anhand dieses Merkers auf den wirklichen Wiedergabestart.
   # Die laufende Antwort wird schon abgespielt, waehrend das Sprachmodell noch
   # schreibt (on_intent_progress). on_tts_start kommt dann erst hinterher und
   # darf tts_playback_seen nicht wieder loeschen.
@@ -144,6 +144,17 @@ globals:
     type: bool
     restore_value: false
     initial_value: "false"
+  # Externe Ansagen aus Home Assistant laufen ausserhalb einer Pipeline-Sitzung.
+  # Fuer ihre Animation wird die vorherige Idle-/Muted-Phase zwischengespeichert
+  # und nach Ende der Ausgabe wiederhergestellt.
+  - id: external_announcement_active
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: external_announcement_phase
+    type: int
+    restore_value: false
+    initial_value: ${phase_idle}
   # Der Bestaetigungston ist faellig. Gespielt wird er nicht sofort, sondern in
   # end_session - siehe dort, es geht um den I2S-Bus.
   - id: confirm_pending
@@ -392,15 +403,10 @@ voice_assistant:
           - lambda: |-
               id(had_tts) = true;
               id(tts_streaming) = true;
-              // Der Media Player hat den Auftrag schon vor diesem Trigger
-              // bekommen. Meldete er den Start bereits, fehlte dort noch
-              // had_tts und der Merker blieb aus - hier nachholen.
-              if (id(media_out).state == media_player::MEDIA_PLAYER_STATE_ANNOUNCING)
-                id(tts_playback_seen) = true;
-              id(voice_assistant_phase) = ${phase_replying};
           - logger.log:
               level: INFO
               format: "LUMI-AUDIO: streamed reply started before the full text"
+          - script.execute: sync_tts_animation
           - script.execute: update_ui
 
   # x = Antworttext des Assistenten
@@ -678,9 +684,6 @@ voice_assistant:
         }
         }
 
-        id(voice_assistant_phase) =
-            (id(result_kind) != 0) ? ${phase_result} : ${phase_replying};
-
         // Bleibt dauerhaft drin und laeuft auf INFO: eine Zeile je Antwort ist
         // billig, und ohne sie ist nicht zu unterscheiden, ob die Erkennung
         // danebenlag oder die Anzeige. Genau diese Frage kostete beim ersten
@@ -691,6 +694,7 @@ voice_assistant:
         ESP_LOGI("ergebnis", "Antwort='%s' -> art=%d wert='%s' einheit='%s'",
                  x.c_str(), id(result_kind), id(result_value).c_str(),
                  id(result_unit).c_str());
+    - script.execute: sync_tts_animation
     - text_sensor.template.publish:
         id: text_response
         state: !lambda return x;
@@ -1057,6 +1061,70 @@ select:
           }
 
 script:
+  # Pipeline-TTS kann ueber mehrere Trigger angekuendigt werden, bevor der
+  # Speaker wirklich Audio ausgibt. Erst speaker.is_playing schaltet die UI um;
+  # das Zeitlimit verhindert, dass eine ausgebliebene Ausgabe hier haengen bleibt.
+  # mode: single laesst weitere Trigger waehrend dieses Wartens nicht neu starten.
+  - id: sync_tts_animation
+    mode: single
+    then:
+      - wait_until:
+          condition:
+            speaker.is_playing:
+          timeout: 18s
+      - if:
+          condition:
+            and:
+              - speaker.is_playing:
+              - lambda: return id(pipeline_session) && id(had_tts);
+          then:
+            - lambda: |-
+                id(tts_playback_seen) = true;
+                id(voice_assistant_phase) =
+                    (id(result_kind) != 0) ? ${phase_result} : ${phase_replying};
+            - script.execute: update_ui
+
+  # HA-Ansagen haben keine Pipeline-Callbacks wie on_tts_start. Sie starten
+  # deshalb separat beim ersten echten Speaker-Output und laufen bis Speaker
+  # und Media Player fertig sind. Eine zwischenzeitlich geaenderte Phase wird
+  # nicht ueberschrieben; zurueckgesetzt wird nur unsere eigene Replying-Phase.
+  - id: external_announcement_animation
+    mode: single
+    then:
+      - wait_until:
+          condition:
+            speaker.is_playing:
+          timeout: 18s
+      - if:
+          condition:
+            and:
+              - speaker.is_playing:
+              - lambda: |-
+                  return !id(pipeline_session) &&
+                      (id(voice_assistant_phase) == ${phase_idle} ||
+                       id(voice_assistant_phase) == ${phase_muted});
+          then:
+            - lambda: |-
+                id(external_announcement_phase) = id(voice_assistant_phase);
+                id(external_announcement_active) = true;
+                id(voice_assistant_phase) = ${phase_replying};
+            - script.execute: update_ui
+            - wait_until:
+                condition:
+                  and:
+                    - not:
+                        media_player.is_announcing:
+                    - speaker.is_stopped:
+                        id: spk
+                timeout: 90s
+            - lambda: |-
+                if (id(external_announcement_active) &&
+                    id(voice_assistant_phase) == ${phase_replying} &&
+                    !id(pipeline_session))
+                  id(voice_assistant_phase) = id(external_announcement_phase);
+                id(external_announcement_active) = false;
+            - script.execute: update_ui
+
   # Startet die Wake-Word-Erkennung passend zur gewaehlten Engine.
   - id: start_wake_word
     mode: restart

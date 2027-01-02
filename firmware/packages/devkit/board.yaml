@@ -82,16 +82,26 @@ media_player:
     # Bei getrennten Bussen eigentlich unnoetig, aber harmlos: der Guard
     # stellt nur micro_wake_word kurz ab und wieder an.
     on_announcement:
-      # This event is raised as the media player begins an announcement.
-      # Restrict the marker to the current voice pipeline turn.
+      # Der Callback kann vor dem ersten Audio feuern; der Helfer wartet daher
+      # auf speaker.is_playing, bevor er die Pipeline-Animation startet.
       - if:
           condition:
             lambda: return id(pipeline_session) && id(had_tts);
           then:
-            - lambda: id(tts_playback_seen) = true;
+            - script.execute: sync_tts_animation
             - logger.log:
                 level: INFO
                 format: "LUMI-AUDIO: media player accepted TTS announcement"
+              # Automationsansagen haben keine laufende Pipeline-Sitzung. Nur im Idle
+              # oder bei Stummschaltung starten und Timer-Klingeln dabei ausschliessen.
+      - if:
+          condition:
+            lambda: |-
+              return !id(pipeline_session) && !id(timer_ringing) &&
+                  (id(voice_assistant_phase) == ${phase_idle} ||
+                   id(voice_assistant_phase) == ${phase_muted});
+          then:
+            - script.execute: external_announcement_animation
       - script.execute: announcement_guard
 
 # Gegen Knistern im Leerlauf. Der MAX98357A ist immer an (SD offen, kein
