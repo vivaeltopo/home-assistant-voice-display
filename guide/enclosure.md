@@ -20,13 +20,13 @@ Their parts can't be mixed.
 <a href="../stl/lumi-enclosure.stl"><img src="../stl/images/part-enclosure.png" alt="Enclosure" width="200"></a>
 <br><b>Enclosure</b>
 <br>57 × 100 × 38 mm
-<br><a href="../stl/lumi-enclosure.stl">3D view</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure.stl">Download</a>
+<br><a href="../stl/lumi-enclosure.stl">3D view</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure.stl">Download</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-latch.stl"><img src="../stl/images/part-latch.png" alt="Speaker latch" width="200"></a>
 <br><b>Speaker latch</b>
 <br>23 × 10 × 9 mm
-<br><a href="../stl/lumi-enclosure-latch.stl">3D view</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-latch.stl">Download</a>
+<br><a href="../stl/lumi-enclosure-latch.stl">3D view</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-latch.stl">Download</a>
 </td>
 </tr>
 </table>
@@ -39,19 +39,19 @@ Their parts can't be mixed.
 <a href="../stl/lumi-enclosure-no-case-test-ring.stl"><img src="../stl/images/part-no-case-test-ring.png" alt="Test ring" width="200"></a>
 <br><b>Test ring</b>
 <br><i>Print this first</i><br>53 × 53 × 13 mm
-<br><a href="../stl/lumi-enclosure-no-case-test-ring.stl">3D view</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case-test-ring.stl">Download</a>
+<br><a href="../stl/lumi-enclosure-no-case-test-ring.stl">3D view</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case-test-ring.stl">Download</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-no-case.stl"><img src="../stl/images/part-no-case-enclosure.png" alt="Enclosure" width="200"></a>
 <br><b>Enclosure</b>
 <br>55 × 98 × 38 mm
-<br><a href="../stl/lumi-enclosure-no-case.stl">3D view</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case.stl">Download</a>
+<br><a href="../stl/lumi-enclosure-no-case.stl">3D view</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case.stl">Download</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-no-case-latch.stl"><img src="../stl/images/part-no-case-latch.png" alt="Speaker latch" width="200"></a>
 <br><b>Speaker latch</b>
 <br>23 × 10 × 11 mm
-<br><a href="../stl/lumi-enclosure-no-case-latch.stl">3D view</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case-latch.stl">Download</a>
+<br><a href="../stl/lumi-enclosure-no-case-latch.stl">3D view</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case-latch.stl">Download</a>
 </td>
 </tr>
 </table>

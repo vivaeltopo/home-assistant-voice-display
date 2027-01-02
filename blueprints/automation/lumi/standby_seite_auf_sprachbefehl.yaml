@@ -6,7 +6,7 @@ blueprint:
     und bei Bedarf die Satzauslöser für jede Seite anpassen. Die gewählte
     Seite erscheint, sobald Lumi wieder im Standby ist.
   domain: automation
-  source_url: https://github.com/lumi-family/lumi-voice/blob/main/blueprints/automation/lumi/standby_seite_auf_sprachbefehl.yaml
+  source_url: https://github.com/vivaeltopo/home-assistant-voice-display/blob/main/blueprints/automation/lumi/standby_seite_auf_sprachbefehl.yaml
   homeassistant:
     min_version: "2024.10.0"
   input:

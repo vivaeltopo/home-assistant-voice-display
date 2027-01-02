@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<a href="https://lumi-family.github.io/lumi-voice/"><b>Flash in your browser</b></a> ·
+<a href="https://vivaeltopo.github.io/home-assistant-voice-display/"><b>Flash in your browser</b></a> ·
 <a href="https://youtu.be/bsEPsiw8B5k">Watch the video</a> ·
 <a href="#which-lumi-is-right-for-you">Variants</a> ·
 <a href="#up-and-running-in-three-steps">Setup</a> ·
@@ -149,7 +149,7 @@ done, a window is open. There are [ready-made blueprints](guide/blueprints.md) f
 </picture>
 <br><b>With display</b>
 <br>Face, clock, and timers on a round touchscreen. A ready-made board, no soldering.
-<br><br><a href="https://lumi-family.github.io/lumi-voice/#lumi">See the parts and flash</a>
+<br><br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi">See the parts and flash</a>
 </td>
 <td align="center" valign="top" width="425">
 <picture>
@@ -158,8 +158,8 @@ done, a window is open. There are [ready-made blueprints](guide/blueprints.md) f
 </picture>
 <br><b>Without display</b>
 <br>An LED ring shows what he is doing and doubles as a lamp. You wire it up yourself.
-<br><br><a href="https://lumi-family.github.io/lumi-voice/#lumi-devkit">See the parts and flash</a>
-<br><a href="https://lumi-family.github.io/lumi-voice/#lumi-radar">With presence sensor</a>
+<br><br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi-devkit">See the parts and flash</a>
+<br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi-radar">With presence sensor</a>
 </td>
 </tr>
 </table>
@@ -167,7 +167,7 @@ done, a window is open. There are [ready-made blueprints](guide/blueprints.md) f
 ## Up and Running in Three Steps
 
 1. **Flash.** Connect the board via USB, open the
-   [flashing page](https://lumi-family.github.io/lumi-voice/) in Chrome or Edge, and follow the questions.
+   [flashing page](https://vivaeltopo.github.io/home-assistant-voice-display/) in Chrome or Edge, and follow the questions.
 2. **Connect to Wi-Fi.** The same page then asks for your Wi-Fi.
 3. **Add to Home Assistant.** Lumi appears under *Settings → Devices & Services*. The
    flashing page shows the key you are asked for.
@@ -199,10 +199,10 @@ There is an enclosure to print for the Lumi with display:
 ## Join In
 
 I built Lumi with Claude Code for my own home, and I'm happy if he moves in with you,
-too. Bugs, ideas, and criticism are [welcome](https://github.com/lumi-family/lumi-voice/issues).
+too. Bugs, ideas, and criticism are [welcome](https://github.com/vivaeltopo/home-assistant-voice-display/issues).
 
 **Your display or language is missing?** Open an
-[issue](https://github.com/lumi-family/lumi-voice/issues/new) and tell me:
+[issue](https://github.com/vivaeltopo/home-assistant-voice-display/issues/new) and tell me:
 
 - **Another display:** ready-made ESP32 boards or kits with a built-in display. A link to
   the product and a photo of the board help.

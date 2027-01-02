@@ -21,13 +21,13 @@ steckt. Ihre Teile lassen sich nicht mischen.
 <a href="../stl/lumi-enclosure.stl"><img src="../stl/images/part-enclosure.png" alt="Gehäuse" width="200"></a>
 <br><b>Gehäuse</b>
 <br>57 × 100 × 38 mm
-<br><a href="../stl/lumi-enclosure.stl">3D-Ansicht</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure.stl">Herunterladen</a>
+<br><a href="../stl/lumi-enclosure.stl">3D-Ansicht</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure.stl">Herunterladen</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-latch.stl"><img src="../stl/images/part-latch.png" alt="Riegel für den Lautsprecher" width="200"></a>
 <br><b>Riegel für den Lautsprecher</b>
 <br>23 × 10 × 9 mm
-<br><a href="../stl/lumi-enclosure-latch.stl">3D-Ansicht</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-latch.stl">Herunterladen</a>
+<br><a href="../stl/lumi-enclosure-latch.stl">3D-Ansicht</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-latch.stl">Herunterladen</a>
 </td>
 </tr>
 </table>
@@ -40,19 +40,19 @@ steckt. Ihre Teile lassen sich nicht mischen.
 <a href="../stl/lumi-enclosure-no-case-test-ring.stl"><img src="../stl/images/part-no-case-test-ring.png" alt="Prüfring" width="200"></a>
 <br><b>Prüfring</b>
 <br><i>Zuerst drucken</i><br>53 × 53 × 13 mm
-<br><a href="../stl/lumi-enclosure-no-case-test-ring.stl">3D-Ansicht</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case-test-ring.stl">Herunterladen</a>
+<br><a href="../stl/lumi-enclosure-no-case-test-ring.stl">3D-Ansicht</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case-test-ring.stl">Herunterladen</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-no-case.stl"><img src="../stl/images/part-no-case-enclosure.png" alt="Gehäuse" width="200"></a>
 <br><b>Gehäuse</b>
 <br>55 × 98 × 38 mm
-<br><a href="../stl/lumi-enclosure-no-case.stl">3D-Ansicht</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case.stl">Herunterladen</a>
+<br><a href="../stl/lumi-enclosure-no-case.stl">3D-Ansicht</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case.stl">Herunterladen</a>
 </td>
 <td align="center" valign="top" width="283">
 <a href="../stl/lumi-enclosure-no-case-latch.stl"><img src="../stl/images/part-no-case-latch.png" alt="Riegel für den Lautsprecher" width="200"></a>
 <br><b>Riegel für den Lautsprecher</b>
 <br>23 × 10 × 11 mm
-<br><a href="../stl/lumi-enclosure-no-case-latch.stl">3D-Ansicht</a> · <a href="https://github.com/lumi-family/lumi-voice/raw/main/stl/lumi-enclosure-no-case-latch.stl">Herunterladen</a>
+<br><a href="../stl/lumi-enclosure-no-case-latch.stl">3D-Ansicht</a> · <a href="https://github.com/vivaeltopo/home-assistant-voice-display/raw/main/stl/lumi-enclosure-no-case-latch.stl">Herunterladen</a>
 </td>
 </tr>
 </table>

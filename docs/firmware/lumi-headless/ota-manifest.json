@@ -7,7 +7,7 @@
       "ota": {
         "path": "firmware.ota.bin",
         "md5": "befe1126ec8e09b0122dd1270670acc4",
-        "release_url": "https://github.com/Lumi-Family/lumi-voice/releases/tag/v0.8.0"
+        "release_url": "https://github.com/vivaeltopo/home-assistant-voice-display/releases/tag/v0.8.0"
       }
     }
   ]

@@ -5,7 +5,7 @@
 ## Hardware
 
 Dieser Abschnitt gilt für die Variante mit Display. Teile und Verkabelung der
-anderen stehen auf der [Flash-Seite](https://lumi-family.github.io/lumi-voice/).
+anderen stehen auf der [Flash-Seite](https://vivaeltopo.github.io/home-assistant-voice-display/).
 
 Du brauchst nur den **Waveshare ESP32-S3-Touch-AMOLED-1.75**. Display und
 Mikrofone sitzen auf dem Board, der Lautsprecher wird eingesteckt, gelötet
@@ -16,12 +16,12 @@ wird nichts.
 > Streifen (etwa 3 bis 4 mm) sichtbar sein, auch bei ausgeschaltetem
 > Display. Alles andere funktioniert normal. Die Ursache ist nicht geklärt,
 > Einzelheiten stehen in
-> [Issue #39](https://github.com/lumi-family/lumi-voice/issues/39).
+> [Issue #39](https://github.com/vivaeltopo/home-assistant-voice-display/issues/39).
 
 ## 1. Firmware flashen
 
 Geflasht wird im Browser, ganz ohne Terminal:
-[lumi-family.github.io/lumi-voice](https://lumi-family.github.io/lumi-voice/)
+[vivaeltopo.github.io/home-assistant-voice-display](https://vivaeltopo.github.io/home-assistant-voice-display/)
 per [ESP Web Tools](https://esphome.github.io/esp-web-tools/) über Web
 Serial in Chrome/Edge — Variante wählen, Board per USB anschließen, Button
 klicken, fertig.
@@ -81,7 +81,7 @@ Fehler enthalten. Wer nicht mitmacht, bekommt nie eine angeboten.
   deaktivierten Entitäten **Install Beta Version** aktivieren und nach etwa
   einer Minute drücken. Den Knopf gibt es ab Version 0.7.0.
 - **Einsteigen per USB:** Läuft gerade eine Beta, zeigt die
-  [Flash-Seite](https://lumi-family.github.io/lumi-voice/) dafür
+  [Flash-Seite](https://vivaeltopo.github.io/home-assistant-voice-display/) dafür
   einen eigenen Button. Dabei wird das Gerät gelöscht, das WLAN trägst du
   danach neu ein.
 - **Updates:** Weitere Betas kommen wie gewohnt über Home Assistant.

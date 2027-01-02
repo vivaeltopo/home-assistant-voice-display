@@ -6,7 +6,7 @@ blueprint:
     trigger sentences for each page if you like. The selected page appears
     as soon as Lumi returns to standby.
   domain: automation
-  source_url: https://github.com/lumi-family/lumi-voice/blob/main/blueprints/automation/lumi/en/standby_seite_auf_sprachbefehl.yaml
+  source_url: https://github.com/vivaeltopo/home-assistant-voice-display/blob/main/blueprints/automation/lumi/en/standby_seite_auf_sprachbefehl.yaml
   homeassistant:
     min_version: "2024.10.0"
   input:

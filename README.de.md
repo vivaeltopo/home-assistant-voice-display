@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<a href="https://lumi-family.github.io/lumi-voice/"><b>Im Browser flashen</b></a> ·
+<a href="https://vivaeltopo.github.io/home-assistant-voice-display/"><b>Im Browser flashen</b></a> ·
 <a href="https://youtu.be/bsEPsiw8B5k">Video ansehen</a> ·
 <a href="#welcher-lumi-passt-zu-dir">Varianten</a> ·
 <a href="#in-drei-schritten-startklar">Einrichten</a> ·
@@ -149,7 +149,7 @@ ist fertig, ein Fenster steht offen. Dafür gibt es
 </picture>
 <br><b>Mit Display</b>
 <br>Gesicht, Uhr und Timer auf einem runden Touchscreen. Ein fertiges Board, nichts zu löten.
-<br><br><a href="https://lumi-family.github.io/lumi-voice/#lumi">Teile ansehen und flashen</a>
+<br><br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi">Teile ansehen und flashen</a>
 </td>
 <td align="center" valign="top" width="425">
 <picture>
@@ -158,15 +158,15 @@ ist fertig, ein Fenster steht offen. Dafür gibt es
 </picture>
 <br><b>Ohne Display</b>
 <br>Ein LED-Ring zeigt, was er tut, und ist nebenbei eine Lampe. Zum Selbstverdrahten.
-<br><br><a href="https://lumi-family.github.io/lumi-voice/#lumi-devkit">Teile ansehen und flashen</a>
-<br><a href="https://lumi-family.github.io/lumi-voice/#lumi-radar">Mit Präsenzmelder</a>
+<br><br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi-devkit">Teile ansehen und flashen</a>
+<br><a href="https://vivaeltopo.github.io/home-assistant-voice-display/#lumi-radar">Mit Präsenzmelder</a>
 </td>
 </tr>
 </table>
 
 ## In drei Schritten startklar
 
-1. **Flashen.** Board per USB anschließen, die [Flash-Seite](https://lumi-family.github.io/lumi-voice/) in Chrome
+1. **Flashen.** Board per USB anschließen, die [Flash-Seite](https://vivaeltopo.github.io/home-assistant-voice-display/) in Chrome
    oder Edge öffnen und den Fragen folgen.
 2. **Ins WLAN bringen.** Danach fragt dieselbe Seite nach deinem WLAN.
 3. **Zu Home Assistant hinzufügen.** Lumi erscheint unter *Einstellungen → Geräte &
@@ -199,10 +199,10 @@ Für den Lumi mit Display gibt es ein Gehäuse zum Ausdrucken:
 ## Mitmachen
 
 Ich habe Lumi mit Claude Code für mein eigenes Zuhause gebaut und freue mich, wenn
-er auch bei dir einzieht. Fehler, Ideen und Kritik sind [willkommen](https://github.com/lumi-family/lumi-voice/issues).
+er auch bei dir einzieht. Fehler, Ideen und Kritik sind [willkommen](https://github.com/vivaeltopo/home-assistant-voice-display/issues).
 
 **Dein Display oder deine Sprache fehlt?** Schreib mir ein
-[Issue](https://github.com/lumi-family/lumi-voice/issues/new):
+[Issue](https://github.com/vivaeltopo/home-assistant-voice-display/issues/new):
 
 - **Ein weiteres Display:** fertige ESP32-Boards oder Bausätze mit eingebautem Display. Ein
   Link zum Produkt und ein Foto der Platine helfen.

@@ -5,7 +5,7 @@
 ## Hardware
 
 This section covers the variant with a display. For the others, the
-[flashing page](https://lumi-family.github.io/lumi-voice/) lists parts and wiring.
+[flashing page](https://vivaeltopo.github.io/home-assistant-voice-display/) lists parts and wiring.
 
 You only need the **Waveshare ESP32-S3-Touch-AMOLED-1.75**. Display and
 microphones are on the board, and the speaker plugs into it, so there's
@@ -15,13 +15,13 @@ nothing to solder.
 > standard board (SKU 31261), a narrow bright band (about 3 to 4 mm) can be
 > visible along the right edge, even when the display is off. Everything
 > else works normally. The cause is not known, see
-> [issue #39](https://github.com/lumi-family/lumi-voice/issues/39) for
+> [issue #39](https://github.com/vivaeltopo/home-assistant-voice-display/issues/39) for
 > details.
 
 ## 1. Flash the Firmware
 
 Flashing happens right in the browser, no terminal required:
-[lumi-family.github.io/lumi-voice](https://lumi-family.github.io/lumi-voice/)
+[vivaeltopo.github.io/home-assistant-voice-display](https://vivaeltopo.github.io/home-assistant-voice-display/)
 via [ESP Web Tools](https://esphome.github.io/esp-web-tools/) over Web
 Serial in Chrome/Edge — choose your variant, connect the board via USB,
 click the button, done.
@@ -80,7 +80,7 @@ bugs. If you don't join, you are never offered one.
   Beta Version** among the disabled entities and press it after about a
   minute. The button is available from version 0.7.0.
 - **Join via USB:** whenever a beta is running, the
-  [flashing page](https://lumi-family.github.io/lumi-voice/) shows
+  [flashing page](https://vivaeltopo.github.io/home-assistant-voice-display/) shows
   a separate button for it. This erases the device, so you enter your Wi-Fi
   again afterward.
 - **Updates:** further betas arrive through Home Assistant as usual.
