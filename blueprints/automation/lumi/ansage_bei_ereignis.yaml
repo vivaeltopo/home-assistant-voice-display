@@ -9,8 +9,8 @@ blueprint:
 
     Für eine Rückfrage `ask_question` wählen: das Gerät zeigt dabei
     automatisch das Fragezeichen-Icon und wartet danach auf eine gesprochene
-    Antwort. Die optionale Zusatzaktion eignet sich z. B., um zugleich
-    `show_hint` aufzurufen, etwa bei einer Video-Türklingel.
+    Antwort. Die optionale Zusatzaktion wird danach ausgeführt und eignet
+    sich z. B. für `show_hint` bei einer Video-Türklingel.
   domain: automation
   source_url: https://github.com/vivaeltopo/home-assistant-voice-display/blob/main/blueprints/automation/lumi/ansage_bei_ereignis.yaml
   homeassistant:
@@ -51,7 +51,8 @@ blueprint:
     zusatzaktion:
       name: Zusätzliche Aktion (optional)
       description: >-
-        Läuft parallel zur Ansage, z. B. die Lumi-Aktion `show_hint`.
+        Wird nach der Ansage bzw. Rückfrage ausgeführt, z. B. die Lumi-Aktion
+        `show_hint`. Bei einer Rückfrage ist die Antwort als `{{ answer }}` verfügbar.
       default: []
       selector:
         action: {}
@@ -69,9 +70,11 @@ actions:
       - conditions: "{{ rueckfrage }}"
         sequence:
           - action: assist_satellite.ask_question
-            data:
+            target:
               entity_id: !input satellite
+            data:
               question: !input message
+            response_variable: answer
     default:
       - action: assist_satellite.announce
         target:
