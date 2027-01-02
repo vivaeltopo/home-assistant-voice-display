@@ -93,8 +93,8 @@ sequence:
   # erweitern (z.B. um alarm_control_panel, scene, ...).
   - variables:
       aktion_domains:
-        an: [light, switch, cover, fan, media_player, climate, input_boolean, humidifier, vacuum, lock]
-        aus: [light, switch, cover, fan, media_player, climate, input_boolean, humidifier, vacuum, lock]
+        an: [light, switch, cover, fan, media_player, climate, input_boolean, humidifier]
+        aus: [light, switch, cover, fan, media_player, climate, input_boolean, humidifier]
         oeffnen: [cover]
         schliessen: [cover]
         position: [cover]
@@ -106,15 +106,23 @@ sequence:
         {% set domains = aktion_domains[aktion] %}
         {% set ns = namespace(ids=[], fehler=[]) %}
         {% for roh in geraete_namen.split(',') %}
-          {% set woerter = roh.strip().lower().split() %}
-          {% set kandidaten = namespace(ids=[]) %}
+          {% set name = roh.strip().lower() %}
+          {% set woerter = name.split() %}
+          {% set kandidaten = namespace(ids=[], exakt=[]) %}
           {% for s in states | selectattr('domain','in', domains) %}
             {% set n = s.name | lower %}
-            {% if woerter | select('in', n) | list | length == woerter | length %}
+            {% if name and n == name %}
+              {% set kandidaten.exakt = kandidaten.exakt + [s.entity_id] %}
+            {% elif woerter and woerter | select('in', n) | list | length == woerter | length %}
               {% set kandidaten.ids = kandidaten.ids + [s.entity_id] %}
             {% endif %}
           {% endfor %}
-          {% if kandidaten.ids | length == 1 %}
+          {% if kandidaten.exakt | length > 0 %}
+            {% set kandidaten.ids = kandidaten.exakt %}
+          {% endif %}
+          {% if not woerter %}
+            {% set ns.fehler = ns.fehler + ['Gerätename ist leer'] %}
+          {% elif kandidaten.ids | length == 1 %}
             {% set ns.ids = ns.ids + kandidaten.ids %}
           {% elif kandidaten.ids | length == 0 %}
             {% set ns.fehler = ns.fehler + ['„' ~ roh.strip() ~ '“ nicht gefunden'] %}

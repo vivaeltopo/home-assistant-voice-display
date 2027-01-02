@@ -93,8 +93,8 @@ sequence:
   # (e.g. with alarm_control_panel, scene, ...).
   - variables:
       action_domains:
-        "on": [light, switch, cover, fan, media_player, climate, input_boolean, humidifier, vacuum, lock]
-        "off": [light, switch, cover, fan, media_player, climate, input_boolean, humidifier, vacuum, lock]
+        "on": [light, switch, cover, fan, media_player, climate, input_boolean, humidifier]
+        "off": [light, switch, cover, fan, media_player, climate, input_boolean, humidifier]
         open: [cover]
         close: [cover]
         position: [cover]
@@ -106,15 +106,23 @@ sequence:
         {% set domains = action_domains[action] %}
         {% set ns = namespace(ids=[], errors=[]) %}
         {% for raw in device_names.split(',') %}
-          {% set words = raw.strip().lower().split() %}
-          {% set candidates = namespace(ids=[]) %}
+          {% set name = raw.strip().lower() %}
+          {% set words = name.split() %}
+          {% set candidates = namespace(ids=[], exact=[]) %}
           {% for s in states | selectattr('domain','in', domains) %}
             {% set n = s.name | lower %}
-            {% if words | select('in', n) | list | length == words | length %}
+            {% if name and n == name %}
+              {% set candidates.exact = candidates.exact + [s.entity_id] %}
+            {% elif words and words | select('in', n) | list | length == words | length %}
               {% set candidates.ids = candidates.ids + [s.entity_id] %}
             {% endif %}
           {% endfor %}
-          {% if candidates.ids | length == 1 %}
+          {% if candidates.exact | length > 0 %}
+            {% set candidates.ids = candidates.exact %}
+          {% endif %}
+          {% if not words %}
+            {% set ns.errors = ns.errors + ['device name is empty'] %}
+          {% elif candidates.ids | length == 1 %}
             {% set ns.ids = ns.ids + candidates.ids %}
           {% elif candidates.ids | length == 0 %}
             {% set ns.errors = ns.errors + ['"' ~ raw.strip() ~ '" not found'] %}
