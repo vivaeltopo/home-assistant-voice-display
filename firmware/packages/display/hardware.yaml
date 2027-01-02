@@ -90,9 +90,13 @@ output:
           condition:
             lambda: return state;
           then:
-            - light.turn_on: display_level
+            - light.turn_on:
+                id: display_level
+                transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
           else:
-            - light.turn_off: display_level
+            - light.turn_off:
+                id: display_level
+                transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
 
 light:
   # Physische Dimmung, nicht in Home Assistant sichtbar (internal: true,
@@ -138,6 +142,7 @@ light:
           condition:
             lambda: return id(boot_done);
           then:
+            - script.stop: fade_display_off
             - if:
                 condition:
                   lvgl.page.is_showing: page_off
@@ -153,6 +158,14 @@ light:
                   - light.turn_on:
                       id: display_level
                       brightness: !lambda "return id(num_standby_brightness).state / 100.0f;"
+                      transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
+
+    on_turn_off:
+      - if:
+          condition:
+            lambda: return id(boot_done);
+          then:
+            - script.execute: fade_display_off
 
 touchscreen:
   - platform: cst9220          # unterstuetzt CST9220 und CST9217

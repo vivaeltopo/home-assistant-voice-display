@@ -1848,6 +1848,7 @@ script:
             - light.turn_on:
                 id: display_level
                 brightness: !lambda "return id(num_standby_brightness).state / 100.0f;"
+                transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
             - light.turn_on: display_brightness
             - script.execute: standby_return
           else:
@@ -1918,6 +1919,7 @@ script:
                               - light.turn_on:
                                   id: display_level
                                   brightness: !lambda "return id(num_standby_brightness).state / 100.0f;"
+                                  transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
                               - light.turn_on: display_brightness
                               - script.execute: standby_return
                             else:
@@ -2107,6 +2109,7 @@ script:
     mode: restart
     then:
       - script.stop: standby_return
+      - script.stop: fade_display_off
       - if:
           condition:
             lambda: |-
@@ -2134,6 +2137,7 @@ script:
       - light.turn_on:
           id: display_level
           brightness: !lambda "return id(num_display_brightness).state / 100.0f;"
+          transition_length: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
       - light.turn_on: display_brightness
 
   # --------------------------------------------------- Bildschirm ausschalten
@@ -2152,8 +2156,14 @@ script:
   - id: sleep_display
     mode: restart
     then:
-      - light.turn_off: display_level
       - light.turn_off: display_brightness
+
+  # Das Helligkeits-Fade laeuft, waehrend die aktuelle Seite noch sichtbar ist.
+  # Ein erneutes Einschalten stoppt dieses Skript, bevor es page_off laden kann.
+  - id: fade_display_off
+    mode: restart
+    then:
+      - delay: !lambda "return (uint32_t) id(num_display_fade_duration).state;"
       - lvgl.page.show: page_off
 
   # --------------------------------------- Rueckfall ohne Beruehrung
