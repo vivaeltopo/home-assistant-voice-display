@@ -154,14 +154,14 @@ font:
   # Widget lbl_hint_icon). Bewusst getrennt von font_icon oben: der traegt die
   # sieben fest verdrahteten Phasenicons und soll von einer Erweiterung hier
   # unberuehrt bleiben. Quelle ist diesmal nicht Material Symbols, sondern der
-  # echte MDI-Webfont (Templarian/MaterialDesign-Webfont) - dessen Codepoints
+  # echte MDI-Webfont (Templarian/MaterialDesign-Webfont v7.4.47) - dessen Codepoints
   # sind identisch mit denen, die Home Assistants Icon-Picker als "mdi:name"
   # kennt. Die Aktion kann deshalb echte mdi:-Namen entgegennehmen, siehe
   # das show_hint-Skript weiter unten; render- und damit einbettbar ist
   # trotzdem nur die hier gelistete, zur Compile-Zeit feste Auswahl - ein
   # "mdi:xyz" ausserhalb dieser Liste zeigt weiterhin nur Text, siehe dort.
   # Codepoints nachgeschlagen auf https://pictogrammers.com/library/mdi/icon/<name>/.
-  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
+  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/refs/tags/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_hint_icon
     size: 216
     glyphs: &hint_glyphs
@@ -191,7 +191,7 @@ font:
 
   # Kurzanzeige von notify (lbl_notify_icon/lbl_notify_text): dieselben Glyphen,
   # nur kleiner, damit der Text in der breiten Mitte des runden Displays steht.
-  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
+  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/refs/tags/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_notify_icon
     size: 110
     glyphs: *hint_glyphs
