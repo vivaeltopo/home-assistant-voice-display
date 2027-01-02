@@ -7,6 +7,21 @@ esphome:
     # Fuer timers_hidden - <set> bringt die generierte main.cpp nicht mit.
     - <set>
 
+number:
+  # Dezimalstellen der Temperatur bei show_weather. Liegt im gemeinsamen
+  # Voice-Paket, weil stage_weather auch von lumi-radar kompiliert wird.
+  - platform: template
+    id: num_weather_decimals
+    name: "Weather Temperature Decimals"
+    icon: mdi:decimal
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 2
+    step: 1
+    initial_value: 0
+
 # Blendet einen laufenden Timer auf dem Geraet aus: kein Ring, kein Countdown,
 # kein Klingeln, nicht in "Next Timer". Der Timer selbst laeuft weiter und
 # meldet sich ueber esphome.assist_timer - gedacht fuer Timer, die nur auf
@@ -1625,11 +1640,14 @@ script:
             if (zustand == e.ha) { glyph = e.glyph; bekannt = true; break; }
           id(weather_icon_glyph) = glyph;
 
-          // Gleiches Rundungsmuster wie die Messwerterkennung in
-          // on_tts_start: eine Nachkommastelle, Komma statt Punkt. temperatur
-          // ist hier schon ein float - kein strtod noetig, das braucht nur
-          // die Textheuristik dort.
-          id(result_value) = esphome::str_sprintf("%.1f", temperatur);
+          // temperatur ist hier bereits ein float. Die Genauigkeit kommt aus
+          // der Display-Einstellung; printf rundet auf die gewaehlte Stelle.
+          const int nachkommastellen =
+              (int) id(num_weather_decimals).state;
+          const char *format = nachkommastellen == 0 ? "%.0f"
+                               : nachkommastellen == 1 ? "%.1f"
+                                                       : "%.2f";
+          id(result_value) = esphome::str_sprintf(format, temperatur);
           for (char &c : id(result_value))
             if (c == '.') c = ',';
 
