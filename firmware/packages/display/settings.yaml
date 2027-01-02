@@ -262,6 +262,21 @@ number:
     initial_value: 100
     unit_of_measurement: "%"
 
+  # Dauer der Helligkeitsuebergaenge beim Ein- und Ausschalten. 0 deaktiviert
+  # das Fade; der bisherige Standard von 300 ms bleibt erhalten.
+  - platform: template
+    id: num_display_fade_duration
+    name: "Display Fade Duration"
+    icon: mdi:transition
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 2000
+    step: 100
+    initial_value: 300
+    unit_of_measurement: ms
+
 switch:
   # Erlaubt horizontales Wischen (links/rechts) auf einer sichtbaren
   # Standby-Seite, um direkt am Geraet zwischen den
